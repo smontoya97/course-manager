@@ -1,5 +1,8 @@
+import { useState } from "react";
+
 import { Button } from "../../common/Button/Button";
 import type { Author, Course } from "../../types";
+import { SearchBar } from "../SearchBar/SearchBar";
 import { CourseCard } from "./components/CourseCard/CourseCard";
 import { EmptyCourseList } from "./components/EmptyCourseList/EmptyCourseList";
 import { BUTTON_ADD_NEW_COURSE_TEXT } from "./constants";
@@ -7,17 +10,35 @@ import { BUTTON_ADD_NEW_COURSE_TEXT } from "./constants";
 import styles from "./courses.module.css";
 
 export const Courses = ({ coursesList, authorsList, handleShowCourse }: CoursesProps) => {
+    const [searchQuery, setSearchQuery] = useState("");
+    const [activeSearchQuery, setActiveSearchQuery] = useState("");
+
+    const normalizedQuery = activeSearchQuery.trim().toLowerCase();
+    const visibleCourses = normalizedQuery
+        ? coursesList.filter((course) => {
+            const searchInTitle = course.title.toLowerCase().includes(normalizedQuery);
+            const searchInId = course.id.toLowerCase().includes(normalizedQuery);
+
+            return searchInTitle || searchInId;
+        })
+        : coursesList;
+
     return (
         <>
-            {coursesList.length === 0 ? (
+            {coursesList.length === 0 || visibleCourses.length === 0 ? (
                 <EmptyCourseList />
             ) : (
                 <>
                     <div className={styles.panel}>
+                        <SearchBar
+                            searchValue={searchQuery}
+                            onSearchChange={(event) => setSearchQuery(event.target.value)}
+                            onSearch={() => setActiveSearchQuery(searchQuery)}
+                        />
                         <Button buttonText={BUTTON_ADD_NEW_COURSE_TEXT} handleClick={() => console.log("Add new course")} />
                     </div>
 
-                    {coursesList.map((course) => {
+                    {visibleCourses.map((course) => {
                         const courseAuthors = authorsList.filter((author) =>
                             course.authors.includes(author.id)
                         );

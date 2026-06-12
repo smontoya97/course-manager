@@ -31,3 +31,25 @@
 	display: flex;
 	gap: 10px;
 }
+
+@media (max-width: 768px) {
+	.cardContainer {
+		flex-direction: column;
+		padding: 16px;
+	}
+
+	.cardText,
+	.cardDetails {
+		width: 100%;
+	}
+}
+
+@media (max-width: 576px) {
+	.cardContainer {
+		padding: 14px;
+	}
+
+	.cardDetails>p {
+		white-space: normal;
+	}
+}

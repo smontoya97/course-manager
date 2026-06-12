@@ -1,0 +1,26 @@
+.searchBarContainer {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 0;
+	width: 50%;
+	min-width: 320px;
+}
+
+.inputWrapper {
+	flex: 1;
+}
+
+@media (max-width: 768px) {
+	.searchBarContainer {
+		width: 100%;
+		min-width: 0;
+	}
+}
+
+@media (max-width: 576px) {
+	.searchBarContainer {
+		flex-direction: column;
+		align-items: stretch;
+	}
+}

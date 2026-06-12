@@ -3,8 +3,8 @@
 	justify-content: space-between;
 	align-items: center;
 	background-color: #fff;
-	padding: 15px 100px;
-	margin: 0 auto;
+	padding: 10px 100px;
+	margin: 0 auto 20px;
 	box-shadow: 1px 1px 4px 0px rgba(0, 0, 0, 0.15);
 }
 
@@ -15,4 +15,31 @@
 
 .userName {
 	margin-right: 50px;
+}
+
+@media (max-width: 768px) {
+	.headerContainer {
+		padding: 10px 20px;
+	}
+
+	.userName {
+		margin-right: 20px;
+	}
+}
+
+@media (max-width: 576px) {
+	.headerContainer {
+		flex-direction: column;
+		gap: 10px;
+		padding: 12px 16px;
+	}
+
+	.userContainer {
+		width: 100%;
+		justify-content: center;
+	}
+
+	.userName {
+		margin-right: 10px;
+	}
 }

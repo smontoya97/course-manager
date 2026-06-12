@@ -37,3 +37,27 @@
 	align-self: flex-end;
 	margin-top: 30px;
 }
+
+@media (max-width: 768px) {
+	.courseInfo {
+		flex-direction: column;
+		gap: 20px;
+	}
+
+	.description {
+		width: 100%;
+		border-right: none;
+		border-bottom: 1px solid #cfcfcf;
+		padding: 0 0 20px;
+	}
+}
+
+@media (max-width: 576px) {
+	.courseInfo {
+		padding: 16px;
+	}
+
+	.backButton {
+		align-self: stretch;
+	}
+}
