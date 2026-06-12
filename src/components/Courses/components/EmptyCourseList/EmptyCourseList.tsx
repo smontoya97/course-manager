@@ -1,7 +1,7 @@
 import { Button } from "../../../../common/Button/Button";
 import { BUTTON_ADD_NEW_COURSE_TEXT } from "../../constants";
 
-import styles from "./empty-course-list.module.css";
+import styles from "./emptyCourseList.module.css";
 
 export const EmptyCourseList = () => (
     <div className={styles.emptyList}>

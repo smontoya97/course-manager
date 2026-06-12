@@ -4,7 +4,7 @@ import { getCourseDuration } from '../../../../helpers/getCourseDuration';
 import type { Course, Author } from '../../../../types';
 import { BUTTON_SHOW_COURSE_DETAILS_TEXT } from '../../constants';
 
-import styles from './course-card.module.css';
+import styles from './courseCard.module.css';
 
 export const CourseCard = ({ course, handleShowCourse, authorsList }: CourseCardProps) => (
     <div className={styles.cardContainer}>
