@@ -22,6 +22,7 @@
 	color: #3b4a59;
 	display: flex;
 	flex-direction: column;
+	font-size: 16px;
 	font-weight: 700;
 	gap: 8px;
 }

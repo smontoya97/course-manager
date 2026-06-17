@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 
 import { Button } from '../../common/Button/Button';
 import { Input } from '../../common/Input/Input';
-import { login } from '../../services';
+import { login, type LoginResponse } from '../../services';
 import { isValidEmail } from '../../helpers/validation';
 
 import styles from './login.module.css';
@@ -13,7 +13,7 @@ const INITIAL_FORM_STATE = {
     password: '',
 };
 
-export const Login = () => {
+export const Login = ({ onLoginSuccess }: LoginProps) => {
     const navigate = useNavigate();
     const [formValues, setFormValues] = useState(INITIAL_FORM_STATE);
     const [errors, setErrors] = useState<{ email?: string; password?: string; api?: string }>({});
@@ -45,12 +45,12 @@ export const Login = () => {
         }
 
         try {
-            const { result } = await login({
+            const { result, user } = (await login({
                 email: formValues.email.trim(),
                 password: formValues.password,
-            });
+            })) as LoginResponse;
 
-            localStorage.setItem('token', result);
+            onLoginSuccess(result, user.name ?? '');
             navigate('/courses', { replace: true });
         } catch {
             setErrors({ api: 'Unable to login. Please try again.' });
@@ -106,3 +106,7 @@ export const Login = () => {
         </div>
     );
 };
+
+interface LoginProps {
+    onLoginSuccess: (token: string, userName: string) => void;
+}

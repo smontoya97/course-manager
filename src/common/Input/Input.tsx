@@ -9,11 +9,13 @@ export const Input = ({
     type = 'text',
     autoComplete,
     invalid,
+    inputMode,
 }: InputProps) => (
     <label className={styles.label}>
         {labelText ? labelText : null}
         <input
             type={type}
+            inputMode={inputMode}
             autoComplete={autoComplete}
             value={value}
             onChange={onChange}
@@ -31,4 +33,5 @@ interface InputProps {
     type?: 'text' | 'email' | 'password' | 'search';
     autoComplete?: string;
     invalid?: boolean;
+    inputMode?: 'text' | 'numeric' | 'decimal' | 'tel' | 'search' | 'email' | 'url';
 }
