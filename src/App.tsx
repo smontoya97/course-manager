@@ -58,7 +58,6 @@ interface CourseInfoPageProps {
 }
 
 function CourseInfoPage({ coursesList, authorsList }: CourseInfoPageProps) {
-  const navigate = useNavigate();
   const { courseId } = useParams();
 
   const selectedCourse = coursesList.find((course) => course.id === courseId);
@@ -73,7 +72,6 @@ function CourseInfoPage({ coursesList, authorsList }: CourseInfoPageProps) {
     <CourseInfo
       course={selectedCourse}
       authorsList={selectedCourseAuthors}
-      onBack={() => navigate('/courses')}
     />
   );
 }
