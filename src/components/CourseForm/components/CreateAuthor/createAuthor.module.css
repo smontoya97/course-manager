@@ -1,0 +1,21 @@
+.newAuthorContainer {
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    margin-bottom: 64px;
+    flex-wrap: wrap;
+}
+
+.newAuthorContainer h2 {
+    width: 100%;
+    margin: 0;
+    color: #3b4a59;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.newAuthorContainer input {
+    width: 100%;
+    max-width: 320px;
+    height: 40px;
+}

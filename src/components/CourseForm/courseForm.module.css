@@ -1,0 +1,164 @@
+.container {
+    display: flex;
+    flex-direction: column;
+}
+
+.title {
+    margin: 0 0 18px;
+    font-size: 28px;
+    font-weight: 700;
+    color: #3b4a59;
+}
+
+.form {
+    margin-top: 20px;
+    padding: 50px 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-radius: 4px;
+    border: 1px solid #cfcfcf;
+    background: #fff;
+}
+
+.mainInfoTitle,
+.sectionTitle,
+.courseAuthorsTitle,
+.authorsListTitle {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: #3b4a59;
+}
+
+.description {
+    display: block;
+    width: 100%;
+    min-height: 100px;
+    padding: 13px 16px;
+    border-radius: 4px;
+    border: 1px solid #cfcfcfad;
+    box-sizing: border-box;
+    color: #000;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 400;
+    outline: none;
+    resize: vertical;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.description:focus {
+    border-color: #007298;
+    box-shadow: 0 0 0 2px rgba(0, 114, 152, 0.12);
+}
+
+.descriptionInvalid {
+    border-color: #d32f2f;
+    box-shadow: 0 0 0 2px rgba(211, 47, 47, 0.1);
+}
+
+.fieldLabel {
+    color: #3b4a59;
+    display: flex;
+    flex-direction: column;
+    font-size: 16px;
+    font-weight: 700;
+    gap: 8px;
+}
+
+.infoWrapper {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    margin-top: 24px;
+}
+
+.infoWrapper>div {
+    width: 48%;
+}
+
+.authorsColumn {
+    width: 100%;
+}
+
+.infoWrapper input {
+    width: 100%;
+    max-width: 380px;
+}
+
+.duration {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.durationInputWrapper {
+    display: flex;
+    flex-direction: column;
+}
+
+.authorsContainer,
+.courseAuthorsContainer {
+    min-height: 260px;
+}
+
+.notification {
+    margin: 16px 0 0;
+    color: #6b6b6b;
+    text-align: center;
+}
+
+.fieldError {
+    margin: 6px 0 0;
+    color: #b71c1c;
+    font-size: 14px;
+}
+
+.durationText {
+    margin: 0;
+    padding-top: 40px;
+    color: #3b4a59;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.authorsListTitle,
+.courseAuthorsTitle {
+    margin-bottom: 12px;
+}
+
+.courseAuthorsContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.courseAuthorsContainer .notification,
+.courseAuthorsContainer .fieldError {
+    text-align: center;
+}
+
+.buttonsContainer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+    margin: 40px 0;
+}
+
+@media (max-width: 768px) {
+    .infoWrapper {
+        flex-direction: column;
+    }
+
+    .infoWrapper>div {
+        width: 100%;
+    }
+
+    .buttonsContainer {
+        justify-content: stretch;
+        flex-direction: column;
+    }
+}

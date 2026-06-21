@@ -8,5 +8,5 @@ export const getCourseDuration = (duration: number) => {
 
   return `${addZeroAtTheBeginning(mappedHours)}:${addZeroAtTheBeginning(
     mappedMinutes
-  )} ${mappedHours === 1 ? "hour" : "hours"}`;
+  )} hours`;
 };

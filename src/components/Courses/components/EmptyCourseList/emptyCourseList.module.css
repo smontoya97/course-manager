@@ -6,3 +6,26 @@
 	min-height: 50vh;
 	text-align: center;
 }
+
+.addCourseLink {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 40px;
+	padding: 8px 16px;
+	background-color: #007298;
+	font-size: 16px;
+	color: #fff;
+	border-radius: 4px;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.addCourseLink:hover {
+	opacity: 0.92;
+}
+
+.addCourseLink:focus-visible {
+	outline: 2px solid #007298;
+	outline-offset: 2px;
+}

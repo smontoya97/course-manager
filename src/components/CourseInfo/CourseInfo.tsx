@@ -1,12 +1,13 @@
+import { Link } from "react-router-dom";
+
 import type { Author, Course } from "../../types";
 import { formatCreationDate } from '../../helpers/formatCreationDate';
 import { getCourseDuration } from '../../helpers/getCourseDuration';
-import { Button } from "../../common/Button/Button";
 import { BUTTON_BACK_TEXT } from "./constants";
 
 import styles from './courseInfo.module.css';
 
-export const CourseInfo = ({ course, authorsList, onBack }: CourseInfoProps) => {
+export const CourseInfo = ({ course, authorsList }: CourseInfoProps) => {
     return (
         <div className={styles.container}>
             <h1>{course.title}</h1>
@@ -38,9 +39,9 @@ export const CourseInfo = ({ course, authorsList, onBack }: CourseInfoProps) => 
                     </div>
                 </div>
             </div>
-            <div className={styles.backButton}>
-                <Button buttonText={BUTTON_BACK_TEXT} handleClick={onBack} />
-            </div>
+            <Link to="/courses" className={styles.backButton}>
+                {BUTTON_BACK_TEXT}
+            </Link>
         </div>
     );
 }
@@ -48,5 +49,4 @@ export const CourseInfo = ({ course, authorsList, onBack }: CourseInfoProps) => 
 interface CourseInfoProps {
     course: Course;
     authorsList: Author[];
-    onBack: () => void;
 }

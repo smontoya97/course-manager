@@ -1,1 +1,1 @@
-export const BUTTON_BACK_TEXT = "Back to courses";
+export const BUTTON_BACK_TEXT = "Back";

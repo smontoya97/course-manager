@@ -1,6 +1,6 @@
+import { Link } from 'react-router-dom';
 import { useState } from "react";
 
-import { Button } from "../../common/Button/Button";
 import type { Author, Course } from "../../types";
 import { SearchBar } from "../SearchBar/SearchBar";
 import { CourseCard } from "./components/CourseCard/CourseCard";
@@ -35,7 +35,9 @@ export const Courses = ({ coursesList, authorsList, handleShowCourse }: CoursesP
                             onSearchChange={(event) => setSearchQuery(event.target.value)}
                             onSearch={() => setActiveSearchQuery(searchQuery)}
                         />
-                        <Button buttonText={BUTTON_ADD_NEW_COURSE_TEXT} handleClick={() => console.log("Add new course")} />
+                        <Link to="/courses/add" className={styles.addCourseLink}>
+                            {BUTTON_ADD_NEW_COURSE_TEXT}
+                        </Link>
                     </div>
 
                     {visibleCourses.map((course) => {
