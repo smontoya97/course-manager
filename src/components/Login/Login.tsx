@@ -5,6 +5,8 @@ import { Button } from '../../common/Button/Button';
 import { Input } from '../../common/Input/Input';
 import { login, type LoginResponse } from '../../services';
 import { isValidEmail } from '../../helpers/validation';
+import { useAppDispatch } from '../../store/hooks';
+import { setUserData } from '../../store/slices/userSlice';
 
 import styles from './login.module.css';
 
@@ -13,8 +15,9 @@ const INITIAL_FORM_STATE = {
     password: '',
 };
 
-export const Login = ({ onLoginSuccess }: LoginProps) => {
+export const Login = () => {
     const navigate = useNavigate();
+    const dispatch = useAppDispatch();
     const [formValues, setFormValues] = useState(INITIAL_FORM_STATE);
     const [errors, setErrors] = useState<{ email?: string; password?: string; api?: string }>({});
 
@@ -50,7 +53,18 @@ export const Login = ({ onLoginSuccess }: LoginProps) => {
                 password: formValues.password,
             })) as LoginResponse;
 
-            onLoginSuccess(result, user.name ?? '');
+            localStorage.setItem('token', result);
+            localStorage.setItem('userName', user.name ?? '');
+            localStorage.setItem('userEmail', user.email);
+
+            dispatch(
+                setUserData({
+                    token: result,
+                    name: user.name ?? '',
+                    email: user.email,
+                }),
+            );
+
             navigate('/courses', { replace: true });
         } catch {
             setErrors({ api: 'Unable to login. Please try again.' });
@@ -105,8 +119,4 @@ export const Login = ({ onLoginSuccess }: LoginProps) => {
             </div>
         </div>
     );
-};
-
-interface LoginProps {
-    onLoginSuccess: (token: string, userName: string) => void;
 }
