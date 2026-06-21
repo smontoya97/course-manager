@@ -30,6 +30,24 @@
 .buttonsContainer {
 	display: flex;
 	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.showButton {
+	min-width: 160px;
+	flex: 1 1 auto;
+}
+
+.iconButton {
+	width: 40px;
+	padding: 0;
+	justify-content: center;
+}
+
+.iconButton img {
+	height: 18px;
+	width: 18px;
+	object-fit: contain;
 }
 
 @media (max-width: 768px) {

@@ -6,18 +6,22 @@ import { Input } from '../../common/Input/Input';
 import { getCourseDuration } from '../../helpers/getCourseDuration';
 import { getCurrentDate } from '../../helpers/getCurrentDate';
 import type { Author, Course } from '../../types';
+import { useAppDispatch, useAppSelector } from '../../store/hooks';
+import { addAuthor } from '../../store/slices/authorsSlice';
+import { addCourse } from '../../store/slices/coursesSlice';
 
 import { AuthorItem } from './components/AuthorItem/AuthorItem';
 import { CreateAuthor } from './components/CreateAuthor/CreateAuthor';
 import styles from './courseForm.module.css';
 
-export const CourseForm = ({ authorsList, createCourse, createAuthor }: CourseFormProps) => {
+export const CourseForm = () => {
     const navigate = useNavigate();
+    const dispatch = useAppDispatch();
+    const authorsList = useAppSelector((state) => state.authors);
     const [title, setTitle] = useState('');
     const [description, setDescription] = useState('');
     const [duration, setDuration] = useState('');
     const [authorName, setAuthorName] = useState('');
-    const [availableAuthors, setAvailableAuthors] = useState<Author[]>(authorsList);
     const [courseAuthors, setCourseAuthors] = useState<Author[]>([]);
     const [errors, setErrors] = useState<{
         title?: string;
@@ -28,6 +32,10 @@ export const CourseForm = ({ authorsList, createCourse, createAuthor }: CourseFo
     }>({});
 
     const durationText = useMemo(() => getCourseDuration(Number(duration || 0)), [duration]);
+    const availableAuthors = useMemo(
+        () => authorsList.filter((author) => !courseAuthors.some((courseAuthor) => courseAuthor.id === author.id)),
+        [authorsList, courseAuthors],
+    );
 
     const validateCourse = () => {
         const nextErrors: typeof errors = {};
@@ -66,21 +74,18 @@ export const CourseForm = ({ authorsList, createCourse, createAuthor }: CourseFo
             name: trimmedName,
         };
 
-        createAuthor(newAuthor);
-        setAvailableAuthors((currentAuthors) => [...currentAuthors, newAuthor]);
+        dispatch(addAuthor(newAuthor));
         setAuthorName('');
         setErrors((currentErrors) => ({ ...currentErrors, authorName: undefined }));
     };
 
     const handleAddAuthor = (author: Author) => {
-        setAvailableAuthors((currentAuthors) => currentAuthors.filter((currentAuthor) => currentAuthor.id !== author.id));
         setCourseAuthors((currentAuthors) => [...currentAuthors, author]);
         setErrors((currentErrors) => ({ ...currentErrors, authors: undefined }));
     };
 
     const handleDeleteAuthor = (author: Author) => {
         setCourseAuthors((currentAuthors) => currentAuthors.filter((currentAuthor) => currentAuthor.id !== author.id));
-        setAvailableAuthors((currentAuthors) => [...currentAuthors, author]);
     };
 
     const handleCreateCourse = () => {
@@ -97,7 +102,7 @@ export const CourseForm = ({ authorsList, createCourse, createAuthor }: CourseFo
             authors: courseAuthors.map((author) => author.id),
         };
 
-        createCourse(newCourse);
+        dispatch(addCourse(newCourse));
         navigate('/courses');
     };
 
@@ -213,9 +218,3 @@ export const CourseForm = ({ authorsList, createCourse, createAuthor }: CourseFo
         </div>
     );
 };
-
-interface CourseFormProps {
-    authorsList: Author[];
-    createCourse: (course: Course) => void;
-    createAuthor: (author: Author) => void;
-}
